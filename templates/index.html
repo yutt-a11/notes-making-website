@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" /> 
+  <title>Notebook - Notes</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <header class="header">
+      <h1>My Notes</h1>
+      <p class="subtitle">Simple note-taking app with tags, powered by SQLite.</p>
+    </header>
+
+    <main class="container">
+      <section class="new-note">
+        <h2>Create a new note</h2>
+        <form method="post" action="{{ url_for('create_note') }}" class="note-form">
+          <div class="field">
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" placeholder="Note title" />
+          </div>
+
+          <div class="field">
+            <label for="content">Content</label>
+            <textarea
+              id="content"
+              name="content"
+              rows="4"
+              placeholder="Write your note here..."
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label for="tags">Tags (comma-separated)</label>
+            <input type="text" id="tags" name="tags" placeholder="work, personal, ideas" />
+          </div>
+
+          <button type="submit" class="btn-primary">Save Note</button>
+        </form>
+      </section>
+
+      <section class="notes-list">
+        <h2>Your notes</h2>
+        {% if notes %}
+          <ul class="notes">
+            {% for note in notes %}
+              <li class="note">
+                <div class="note-header">
+                  <h3>{{ note["title"] or "(No title)" }}</h3>
+                  <form
+                    method="post"
+                    action="{{ url_for('delete_note', note_id=note['id']) }}"
+                    class="delete-form"
+                  >
+                    <button type="submit" class="btn-link">Delete</button>
+                  </form>
+                </div>
+                <p class="note-meta">Created at: {{ note["created_at"] }}</p>
+                <p class="note-content">{{ note["content"] }}</p>
+                {% if note["tags"] %}
+                  <p class="note-tags">Tags: {{ note["tags"] }}</p>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="empty">No notes yet. Create your first note above!</p>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>
+
+
+
+
+
+
+
